@@ -1,7 +1,7 @@
 namespace wasm_wasm;
 
 import std;
-import .internal.core;
+import .internal.wasm_wasm_core;
 
 struct ModuleInfo {
     ok:            bool = false,
@@ -22,7 +22,7 @@ fn read_module(b: const u8[:]) -> ModuleInfo {
     if b.len < 8 || b[0] != 0 || b[1] != 97 || b[2] != 115 || b[3] != 109 {
         return ModuleInfo { ok: false, rc: 1, .. };
     }
-    let ver = core::read_u32_le(b, 4);
+    let ver = wasm_wasm_core::read_u32_le(b, 4);
     if ver != 1 {
         return ModuleInfo { ok: false, rc: 2, version: ver, .. };
     }
@@ -34,7 +34,7 @@ fn read_module(b: const u8[:]) -> ModuleInfo {
         if sid > 12 || pos + 1 >= b.len {
             return ModuleInfo { ok: false, rc: 3, version: ver, .. };
         }
-        let slen = core::read_uleb_small(b, pos + 1);
+        let slen = wasm_wasm_core::read_uleb_small(b, pos + 1);
         if slen < 0 || pos + 2 + slen > b.len {
             return ModuleInfo { ok: false, rc: 3, version: ver, .. };
         }
