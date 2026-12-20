@@ -1,6 +1,6 @@
 # k-wasm-wasm
 
-K1042 · 二进制模块读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1042 · 二进制模块读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASM 二进制模块读取器，校验 \0asm 魔数、版本号 1 及各段（section ID 与 LEB128 长度）不越界。
 
@@ -11,7 +11,7 @@ WASM 二进制模块读取器，校验 \0asm 魔数、版本号 1 及各段（se
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_wasm;`：
 
 ```sh
-k add kense-labs/k-wasm-wasm --version "^0.1.0"
+k add kense-labs/k-wasm-wasm --version "^0.1.1"
 k lock
 k audit
 ```
