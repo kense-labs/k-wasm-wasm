@@ -11,14 +11,14 @@ struct ModuleInfo {
     payload_bytes: i64  = 0,
 }
 
-fn wasm_diagnostic(rc: i64) -> const u8[:] {
+inline fn wasm_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid WASM magic header"; }
     if rc == 2 { return "unsupported WASM binary version"; }
     return "truncated or out-of-bounds WASM section";
 }
 
-fn read_module(b: const u8[:]) -> ModuleInfo {
+inline fn read_module(b: const u8[:]) -> ModuleInfo {
     if b.len < 8 || b[0] != 0 || b[1] != 97 || b[2] != 115 || b[3] != 109 {
         return ModuleInfo { ok: false, rc: 1, .. };
     }
@@ -30,8 +30,7 @@ fn read_module(b: const u8[:]) -> ModuleInfo {
     var secs:    i64 = 0;
     var payload: i64 = 0;
     while pos < b.len {
-        let sid: i64 = b[pos];
-        if sid > 12 || pos + 1 >= b.len {
+        if pos + 1 >= b.len || b[pos] > 12 {
             return ModuleInfo { ok: false, rc: 3, version: ver, .. };
         }
         let slen = wasm_wasm_core::read_uleb_small(b, pos + 1);
